@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+venv/
+src/*.egg-info/
+results/
+logs/
+# the released data ships gzipped; keep unpacked copies out of git
+data/transcripts/qwen3-8b/**/*.jsonl
+data/probes/*.jsonl
+data/traces/*.jsonl

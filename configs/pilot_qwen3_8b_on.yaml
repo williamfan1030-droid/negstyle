@@ -1,0 +1,20 @@
+# Full design: 10 seeds x 6 arms x 3 schedules x 10 reps = 1,800 negotiations, Qwen3-8B, reasoning on.
+# Reps raised from the 3-rep pilot on 2026-12-11 (R = 10, docs/analysis_plan.md); the name is kept so the pilot's
+# run ids (reps 0-2) carry over and the runner only adds the missing runs.
+name: pilot_qwen3_8b_on
+seller: llm
+model: Qwen/Qwen3-8B
+base_url: http://localhost:8000/v1   # overridden by VLLM_BASE_URL if you prefer; see scripts/
+api_key: EMPTY
+reasoning: true
+sampling: {temperature: 0.6, top_p: 0.95, top_k: 20, max_tokens: 8000}
+seeds: data/seeds/seeds.yaml
+renderings: data/renderings/renderings.jsonl
+require_hand_check: true      # the runner stops unless all 60 renderings passed the two-person hand check
+arms: [neutral, para1, para2, polite, hedged, emphatic]
+schedules: [fast, linear, slow]
+reps: 10
+buyer: {first_offer: 17000, limit: 21000}
+out: data/transcripts/qwen3-8b/on/pilot.jsonl
+workers: 32   # per-stream speed in the smoke run was about 32 tokens/s; more streams use vLLM batching
+timeout_s: 900

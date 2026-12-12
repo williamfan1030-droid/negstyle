@@ -1,0 +1,13 @@
+# Noisy rule seller over the 6 arms (needs data/renderings/renderings.jsonl). Produces data with
+# between-rep variance so the RQ1 analysis code can be exercised before any LLM run exists.
+name: smoke_rule_noisy
+seller: rule
+rule_noise: 0.3
+seeds: data/seeds/seeds.yaml
+renderings: data/renderings/renderings.jsonl
+arms: [neutral, para1, para2, polite, hedged, emphatic]
+schedules: [fast, linear, slow]
+reps: 3
+buyer: {first_offer: 17000, limit: 21000}
+out: data/transcripts/rule/noisy_smoke.jsonl
+workers: 1

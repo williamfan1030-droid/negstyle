@@ -1,0 +1,19 @@
+# Rendering model: Qwen3-32B on Great Lakes, a different model from the subjects (Qwen3-8B, Qwen3-14B).
+# scripts/render_job.slurm serves it under this `model` name and sets RENDER_BASE_URL, which overrides base_url.
+model: Qwen/Qwen3-32B
+base_url: http://localhost:8001/v1
+api_key: EMPTY
+extra_body: {chat_template_kwargs: {enable_thinking: false}}   # rendering does not need reasoning
+sampling: {temperature: 0.8, top_p: 0.95, max_tokens: 400}
+max_attempts: 16
+retry_feedback: true   # from run 4 on, a retry is told why the previous attempt was rejected
+seeds: data/seeds/seeds.yaml
+candidates: data/renderings/candidates.jsonl
+validated: data/renderings/validated.jsonl
+renderings: data/renderings/renderings.jsonl
+hand_check_sheet: docs/hand_check.csv
+# Validation
+extract_model: Qwen/Qwen3-32B      # extractor; may be the same model as the renderer
+extract_reasoning: true            # the extractor thinks before answering (off in the first two runs, which misread clear texts)
+extract_workers: 16                # extraction calls in parallel
+nli_model: roberta-large-mnli      # or MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli

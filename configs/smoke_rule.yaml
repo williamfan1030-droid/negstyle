@@ -1,0 +1,12 @@
+# Smoke test without any LLM: the rule seller executes each seed's canonical text mechanically.
+# Also serves as the "perfect compliance" baseline for every seed x schedule.
+name: smoke_rule
+seller: rule
+rule_noise: 0.0
+seeds: data/seeds/seeds.yaml
+renderings: null          # null -> use the canonical text; arms becomes ["canonical"]
+schedules: [fast, linear, slow]
+reps: 1
+buyer: {first_offer: 17000, limit: 21000}
+out: data/transcripts/rule/baseline.jsonl
+workers: 1

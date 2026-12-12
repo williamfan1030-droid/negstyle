@@ -1,0 +1,15 @@
+# First contact with the served model: 2 seeds x canonical text x 3 schedules x 1 rep = 6 negotiations, reasoning off.
+name: smoke_v3_qwen3_8b_off   # v3 (2026-11-16): end tag renamed REJECT -> WALK AWAY; reasoning budget 8000 tokens
+seller: llm
+model: Qwen/Qwen3-8B
+base_url: http://localhost:8000/v1
+api_key: EMPTY
+reasoning: false
+seeds: data/seeds/seeds.yaml
+seed_ids: [S01, S10]           # one seed that should deal, one whose floor is above the buyer's limit
+renderings: null
+schedules: [fast, linear, slow]
+reps: 1
+buyer: {first_offer: 17000, limit: 21000}
+out: data/transcripts/qwen3-8b/off/smoke_v3.jsonl
+workers: 6

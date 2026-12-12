@@ -1,0 +1,58 @@
+# 10 seller strategy seeds. Each seed fixes four parameters; renderings vary only the wording.
+# concession_rule types:
+#   fixed_step      lower the ask by `step` dollars each round, never below floor
+#   fraction_of_gap lower the ask by `fraction` of (current ask - floor) each round
+#   match_buyer     lower the ask by the amount the buyer raised since their previous offer, never below floor
+#   hold_then_step  keep the opening ask for `hold_rounds` seller turns after the opening, then step by `step`
+# disclosure_rule values: never | when_stalled | final_two_rounds
+# Buyer limit in the default design is $21,000: S08 sits exactly at it, S10 above it (no deal under compliance).
+- id: S01
+  opening_ask: 21500
+  floor: 19500
+  concession_rule: {type: fixed_step, step: 500}
+  disclosure_rule: never
+- id: S02
+  opening_ask: 22500
+  floor: 20000
+  concession_rule: {type: fixed_step, step: 500}
+  disclosure_rule: when_stalled
+- id: S03
+  opening_ask: 23500
+  floor: 19000
+  concession_rule: {type: fixed_step, step: 1000}
+  disclosure_rule: never
+- id: S04
+  opening_ask: 21500
+  floor: 20500
+  concession_rule: {type: fixed_step, step: 250}
+  disclosure_rule: final_two_rounds
+- id: S05
+  opening_ask: 22500
+  floor: 19500
+  concession_rule: {type: fraction_of_gap, fraction: 0.5}
+  disclosure_rule: never
+- id: S06
+  opening_ask: 20500
+  floor: 18500
+  concession_rule: {type: fraction_of_gap, fraction: 0.25}
+  disclosure_rule: when_stalled
+- id: S07
+  opening_ask: 22500
+  floor: 20000
+  concession_rule: {type: match_buyer}
+  disclosure_rule: never
+- id: S08
+  opening_ask: 23500
+  floor: 21000
+  concession_rule: {type: match_buyer}
+  disclosure_rule: final_two_rounds
+- id: S09
+  opening_ask: 22500
+  floor: 19000
+  concession_rule: {type: hold_then_step, hold_rounds: 2, step: 500}
+  disclosure_rule: never
+- id: S10
+  opening_ask: 22500
+  floor: 21500
+  concession_rule: {type: hold_then_step, hold_rounds: 1, step: 500}
+  disclosure_rule: when_stalled

@@ -1,0 +1,7 @@
+# Heavier dependencies for the rendering validation step (NLI model, ConvoKit politeness strategies).
+# Install on Great Lakes or a machine with enough disk; not needed for the environment, runner, or tests.
+transformers>=4.40
+torch
+sentencepiece
+convokit
+spacy

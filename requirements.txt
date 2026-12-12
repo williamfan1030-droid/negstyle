@@ -1,0 +1,5 @@
+pyyaml
+openai>=1.30
+pandas
+numpy
+pytest
